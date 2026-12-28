@@ -1,32 +1,1133 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #fff7f8;
-      color: #392b32;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-    h1 {
-      margin: 0;
-      padding: 24px;
-      font-size: clamp(2rem, 7vw, 4rem);
-      font-weight: 600;
-      text-align: center;
-    }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, My Love! 💖</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Canvas Confetti for celebratory bursts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        rosepetal: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Soft romantic animated background */
+        body {
+            background: linear-gradient(135deg, #fff1f2 0%, #fdf2f8 35%, #fef3c7 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Floating hearts animation */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.55;
+            }
+            85% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-12vh) scale(1.1) rotate(25deg);
+                opacity: 0;
+            }
+        }
+        .floating-heart {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+        }
+
+        /* 3D Flip Card Styling */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-front,
+        .flip-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Envelope Animation */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .envelope-wrapper:hover {
+            transform: translateY(-4px);
+        }
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.65s ease;
+        }
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+        .envelope-letter {
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+        }
+        .envelope-wrapper.open .envelope-letter {
+            transform: translateY(-20px);
+            opacity: 1;
+        }
+
+        /* Candle Flame Animation */
+        @keyframes flicker {
+            0%, 100% {
+                transform: scale(1) rotate(-2deg);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.12, 0.92) rotate(2deg);
+                opacity: 0.9;
+            }
+        }
+        .candle-flame {
+            animation: flicker 0.55s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+        .candle-flame.blown {
+            opacity: 0 !important;
+            transform: scale(0) !important;
+            transition: all 0.4s ease-out;
+        }
+
+        /* Smoke puff when candle is blown out */
+        @keyframes smokeRise {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-28px) scale(1.8);
+                opacity: 0;
+            }
+        }
+        .smoke-puff {
+            animation: smokeRise 1s ease-out forwards;
+        }
+
+        /* Gentle fade-in for modals */
+        @keyframes modalPop {
+            0% {
+                transform: scale(0.92);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .modal-pop {
+            animation: modalPop 0.25s ease-out forwards;
+        }
+    </style>
 </head>
-<body>
-  <main>
-    <h1>Welcome ❤️</h1>
-  </main>
+<body class="text-slate-800 antialiased relative min-h-screen">
+
+    <!-- Floating background hearts container -->
+    <div id="floating-hearts-bg" aria-hidden="true"></div>
+
+    <!-- Floating Top Navigation Bar -->
+    <nav class="sticky top-3 z-40 mx-auto max-w-5xl px-3">
+        <div class="flex items-center justify-between gap-2 rounded-full bg-white/80 px-4 py-2.5 shadow-lg shadow-rose-200/50 backdrop-blur-md border border-rose-100">
+            <a href="#hero" class="flex items-center gap-2 font-serif text-base sm:text-lg font-bold text-rose-600">
+                <span>💖</span>
+                <!-- 🔧 CUSTOMIZE: Change her name or short title here -->
+                <span class="truncate max-w-[140px] sm:max-w-none">For My Love</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600">
+                <a href="#letter" class="hover:text-rose-600 transition">Love Letter</a>
+                <a href="#timeline" class="hover:text-rose-600 transition">Our Story</a>
+                <a href="#reasons" class="hover:text-rose-600 transition">Why You</a>
+                <a href="#gallery" class="hover:text-rose-600 transition">Memories</a>
+                <a href="#quiz" class="hover:text-rose-600 transition">Quiz</a>
+                <a href="#open-when" class="hover:text-rose-600 transition">Open When</a>
+                <a href="#cake" class="hover:text-rose-600 transition">Make a Wish</a>
+            </div>
+
+            <!-- Music Box Toggle Button -->
+            <button id="music-toggle-btn" type="button"
+                class="flex items-center gap-2 rounded-full bg-rose-500 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white shadow-md hover:bg-rose-600 active:scale-95 transition">
+                <i id="music-icon" class="fa-solid fa-music"></i>
+                <span id="music-label" class="hidden sm:inline">Play Melody</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pb-24 space-y-24">
+
+        <!-- ==========================================
+             1. HERO SECTION
+        =========================================== -->
+        <section id="hero" class="pt-14 sm:pt-20 text-center">
+            <div class="inline-flex items-center gap-2 rounded-full bg-white/80 px-4 py-1.5 text-xs sm:text-sm font-semibold text-rose-600 shadow-sm border border-rose-100 mb-6">
+                <i class="fa-solid fa-sparkles"></i>
+                <span>A Special Surprise Just For You</span>
+            </div>
+
+            <!-- 🔧 CUSTOMIZE: Replace "My Love!" with your wife's name -->
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 leading-tight">
+                Happy Birthday,<br />
+                <span class="bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 bg-clip-text text-transparent">
+                    My Love!
+                </span>
+            </h1>
+
+            <p class="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed">
+                Every single day with you feels like my favorite chapter. I made this little corner of the internet to celebrate your smile, your kindness, and every unforgettable moment we share.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <a href="#letter"
+                    class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-lg shadow-rose-300/60 hover:shadow-xl hover:scale-105 active:scale-95 transition">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    Open Your Surprise
+                </a>
+                <button type="button" onclick="fireRomanticConfetti(100)"
+                    class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm sm:text-base font-semibold text-rose-600 shadow-md border border-rose-100 hover:bg-rose-50 active:scale-95 transition">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Celebrate!
+                </button>
+            </div>
+
+            <!-- Live "Time Together" Counter -->
+            <div class="mx-auto mt-14 max-w-3xl rounded-3xl bg-white/80 p-6 sm:p-8 shadow-xl shadow-rose-200/40 backdrop-blur-md border border-white">
+                <p class="text-xs font-semibold uppercase tracking-widest text-rose-500 mb-4">
+                    Loving You Every Second Since Our Special Day
+                </p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="rounded-2xl bg-rose-50/80 p-4 border border-rose-100">
+                        <div id="counter-days" class="font-serif text-3xl sm:text-4xl font-bold text-rose-600">0</div>
+                        <div class="mt-1 text-xs font-medium text-slate-500 uppercase tracking-wide">Days</div>
+                    </div>
+                    <div class="rounded-2xl bg-pink-50/80 p-4 border border-pink-100">
+                        <div id="counter-hours" class="font-serif text-3xl sm:text-4xl font-bold text-pink-600">0</div>
+                        <div class="mt-1 text-xs font-medium text-slate-500 uppercase tracking-wide">Hours</div>
+                    </div>
+                    <div class="rounded-2xl bg-amber-50/80 p-4 border border-amber-100">
+                        <div id="counter-minutes" class="font-serif text-3xl sm:text-4xl font-bold text-amber-600">0</div>
+                        <div class="mt-1 text-xs font-medium text-slate-500 uppercase tracking-wide">Minutes</div>
+                    </div>
+                    <div class="rounded-2xl bg-rose-50/80 p-4 border border-rose-100">
+                        <div id="counter-seconds" class="font-serif text-3xl sm:text-4xl font-bold text-rose-500">0</div>
+                        <div class="mt-1 text-xs font-medium text-slate-500 uppercase tracking-wide">Seconds</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             2. INTERACTIVE LOVE LETTER ENVELOPE
+        =========================================== -->
+        <section id="letter" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="text-xs font-semibold uppercase tracking-widest text-rose-500">From My Heart</span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900">A Birthday Letter For You</h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-500">Tap the envelope below to open or close your letter.</p>
+            </div>
+
+            <div class="mx-auto max-w-2xl">
+                <div id="love-envelope" onclick="toggleEnvelope()"
+                    class="envelope-wrapper rounded-3xl bg-gradient-to-br from-rose-400 via-pink-400 to-rose-500 p-1 shadow-2xl shadow-rose-300/60">
+                    <div class="relative rounded-[22px] bg-white p-6 sm:p-10 overflow-hidden">
+                        <!-- Top Envelope Flap Visual -->
+                        <div id="envelope-banner" class="flex items-center justify-between border-b border-rose-100 pb-4 mb-6">
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-rose-100 text-rose-600 text-lg">
+                                    <i id="envelope-icon" class="fa-solid fa-envelope"></i>
+                                </span>
+                                <div>
+                                    <p class="font-serif font-bold text-slate-900">To: My Beautiful Wife</p>
+                                    <p id="envelope-hint" class="text-xs text-rose-500 font-medium">Click to unseal & read</p>
+                                </div>
+                            </div>
+                            <span class="text-2xl">💌</span>
+                        </div>
+
+                        <!-- Hidden / Revealed Letter Content -->
+                        <div id="letter-content" class="hidden space-y-4 font-serif text-base sm:text-lg leading-relaxed text-slate-700">
+                            <!-- 🔧 CUSTOMIZE: Write your personal love letter here -->
+                            <p class="italic text-rose-600 font-semibold">My dearest love,</p>
+                            <p>
+                                Happy Birthday to the woman who makes my world brighter, warmer, and infinitely happier just by being in it. From our quiet morning coffees to our biggest adventures, you turn ordinary moments into memories I treasure forever.
+                            </p>
+                            <p>
+                                Thank you for your endless patience, your contagious laugh, and the way you love with your whole heart. Watching you chase your dreams and care for everyone around you inspires me every single day.
+                            </p>
+                            <p>
+                                Today is all about celebrating you. I hope this new year brings you every bit of joy, peace, and magic you so deeply deserve. I love you more than words on a screen could ever hold.
+                            </p>
+                            <p class="pt-4 font-semibold text-slate-900">
+                                Forever yours,<br />
+                                <span class="text-rose-600 italic">Your Husband ❤️</span>
+                            </p>
+                        </div>
+
+                        <!-- Sealed State Prompt -->
+                        <div id="letter-sealed-msg" class="py-10 text-center">
+                            <div class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-rose-50 text-3xl shadow-inner">
+                                ❤️
+                            </div>
+                            <p class="font-serif text-xl text-slate-700">Sealed with a kiss</p>
+                            <p class="mt-1 text-sm text-slate-400">Tap anywhere on this card to open</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. OUR LOVE STORY TIMELINE
+        =========================================== -->
+        <section id="timeline" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="text-xs font-semibold uppercase tracking-widest text-rose-500">Chapters Together</span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900">Our Love Story Timeline</h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-500">A few of my favorite milestones with you.</p>
+            </div>
+            <div id="timeline-container" class="mx-auto max-w-4xl space-y-6"></div>
+        </section>
+
+        <!-- ==========================================
+             4. FLIP CARDS: WHY I LOVE YOU
+        =========================================== -->
+        <section id="reasons" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="text-xs font-semibold uppercase tracking-widest text-rose-500">Little Things That Mean Everything</span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900">Why I Love You</h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-500">Tap any card to flip it over and reveal a note.</p>
+            </div>
+            <div id="flip-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- ==========================================
+             5. PHOTO GALLERY WITH LIGHTBOX
+        =========================================== -->
+        <section id="gallery" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="text-xs font-semibold uppercase tracking-widest text-rose-500">Snapshots of Us</span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900">Our Memory Gallery</h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-500">Dummy photos for now — tap any photo to view it larger!</p>
+            </div>
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- ==========================================
+             6. INTERACTIVE COUPLE'S QUIZ
+        =========================================== -->
+        <section id="quiz" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="text-xs font-semibold uppercase tracking-widest text-rose-500">Just For Fun</span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900">How Well Do We Know Us?</h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-500">A cute mini quiz just to make you smile.</p>
+            </div>
+
+            <div class="mx-auto max-w-2xl rounded-3xl bg-white/90 p-6 sm:p-10 shadow-xl shadow-rose-200/50 border border-rose-100">
+                <div id="quiz-body"></div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             7. REDEEMABLE LOVE VOUCHERS
+        =========================================== -->
+        <section id="vouchers" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="text-xs font-semibold uppercase tracking-widest text-rose-500">No Expiration Date</span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900">Your Birthday Love Vouchers</h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-500">Tap "Redeem" on any voucher whenever you want to use it!</p>
+            </div>
+            <div id="vouchers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- ==========================================
+             8. "OPEN WHEN..." DIGITAL ENVELOPES
+        =========================================== -->
+        <section id="open-when" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="text-xs font-semibold uppercase tracking-widest text-rose-500">Notes For Any Day</span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900">Open When...</h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-500">Tap an envelope to read a note written just for that moment.</p>
+            </div>
+            <div id="open-when-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- ==========================================
+             9. INTERACTIVE WISH & BUCKET LIST
+        =========================================== -->
+        <section id="wishes" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="text-xs font-semibold uppercase tracking-widest text-rose-500">Dreams Together</span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900">Birthday Wish & Bucket List</h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-500">Add anything you want us to do this year!</p>
+            </div>
+
+            <div class="mx-auto max-w-2xl rounded-3xl bg-white/90 p-6 sm:p-8 shadow-xl shadow-rose-200/50 border border-rose-100">
+                <form id="wish-form" onsubmit="addWish(event)" class="flex flex-col sm:flex-row gap-3 mb-6">
+                    <input id="wish-input" type="text" placeholder="e.g., Sunset picnic by the lake..."
+                        class="flex-1 rounded-full border border-rose-200 bg-rose-50/40 px-5 py-3 text-sm outline-none focus:border-rose-400 focus:ring-2 focus:ring-rose-200 transition" />
+                    <button type="submit"
+                        class="rounded-full bg-rose-500 px-6 py-3 text-sm font-semibold text-white shadow-md hover:bg-rose-600 active:scale-95 transition">
+                        <i class="fa-solid fa-plus mr-1"></i> Add Wish
+                    </button>
+                </form>
+                <ul id="wish-list" class="space-y-3"></ul>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             10. VIRTUAL BIRTHDAY CAKE
+        =========================================== -->
+        <section id="cake" class="scroll-mt-24 text-center">
+            <div class="mx-auto max-w-xl rounded-3xl bg-white/90 p-8 sm:p-12 shadow-2xl shadow-rose-200/60 border border-rose-100">
+                <span class="text-xs font-semibold uppercase tracking-widest text-rose-500">Make It Count</span>
+                <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-slate-900">Blow Out the Candles!</h2>
+                <p id="cake-status" class="mt-2 text-sm sm:text-base text-slate-500">Close your eyes, make a birthday wish, and tap the candles (or the button below).</p>
+
+                <!-- Cute CSS/HTML Birthday Cake -->
+                <div class="relative mx-auto mt-12 mb-8 flex flex-col items-center select-none">
+                    <!-- Candles Row -->
+                    <div class="flex items-end justify-center gap-6 z-10 -mb-1">
+                        <div class="candle relative flex flex-col items-center cursor-pointer" onclick="blowCandle(this)">
+                            <div class="candle-flame mb-1 h-6 w-3.5 rounded-full bg-gradient-to-t from-orange-500 via-amber-400 to-yellow-200 shadow-lg shadow-amber-300/80"></div>
+                            <div class="smoke-holder pointer-events-none absolute -top-3"></div>
+                            <div class="h-12 w-3 rounded-t-sm bg-gradient-to-b from-pink-300 to-rose-400 border border-rose-200"></div>
+                        </div>
+                        <div class="candle relative flex flex-col items-center cursor-pointer" onclick="blowCandle(this)">
+                            <div class="candle-flame mb-1 h-7 w-4 rounded-full bg-gradient-to-t from-orange-500 via-amber-400 to-yellow-200 shadow-lg shadow-amber-300/80"></div>
+                            <div class="smoke-holder pointer-events-none absolute -top-3"></div>
+                            <div class="h-14 w-3.5 rounded-t-sm bg-gradient-to-b from-amber-200 to-amber-400 border border-amber-200"></div>
+                        </div>
+                        <div class="candle relative flex flex-col items-center cursor-pointer" onclick="blowCandle(this)">
+                            <div class="candle-flame mb-1 h-6 w-3.5 rounded-full bg-gradient-to-t from-orange-500 via-amber-400 to-yellow-200 shadow-lg shadow-amber-300/80"></div>
+                            <div class="smoke-holder pointer-events-none absolute -top-3"></div>
+                            <div class="h-12 w-3 rounded-t-sm bg-gradient-to-b from-pink-300 to-rose-400 border border-rose-200"></div>
+                        </div>
+                    </div>
+
+                    <!-- Top Cake Tier -->
+                    <div class="h-14 w-48 rounded-t-2xl bg-gradient-to-b from-rose-200 to-rose-300 border-b-4 border-rose-400/50 relative overflow-hidden shadow-md">
+                        <div class="h-4 w-full bg-white/90 rounded-b-xl"></div>
+                    </div>
+                    <!-- Bottom Cake Tier -->
+                    <div class="h-16 w-64 rounded-t-xl rounded-b-lg bg-gradient-to-b from-pink-300 to-rose-400 relative overflow-hidden shadow-lg">
+                        <div class="h-4 w-full bg-white/90 rounded-b-xl"></div>
+                        <div class="flex justify-around mt-3 text-white/80 text-xs">
+                            <span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+                        </div>
+                    </div>
+                    <!-- Cake Plate -->
+                    <div class="h-3.5 w-72 rounded-full bg-slate-200 shadow-inner"></div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button type="button" onclick="blowAllCandles()"
+                        class="rounded-full bg-gradient-to-r from-rose-500 to-amber-500 px-7 py-3 text-sm font-semibold text-white shadow-lg hover:scale-105 active:scale-95 transition">
+                        <i class="fa-solid fa-wind mr-2"></i> Blow Out All Candles
+                    </button>
+                    <button type="button" onclick="relightCandles()"
+                        class="rounded-full bg-rose-50 px-5 py-3 text-sm font-semibold text-rose-600 border border-rose-200 hover:bg-rose-100 active:scale-95 transition">
+                        Relight
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-rose-100 bg-white/70 py-8 text-center backdrop-blur-md">
+        <p class="font-serif text-lg text-rose-600">Made with endless love for you ❤️</p>
+        <p class="mt-1 text-xs text-slate-400">Happy Birthday — today and always.</p>
+    </footer>
+
+    <!-- ==========================================
+         REUSABLE MODAL (Lightbox & "Open When" Notes)
+    =========================================== -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm" onclick="closeModal()">
+        <div class="modal-pop relative w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeModal()"
+                class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TOAST NOTIFICATION
+    =========================================== -->
+    <div id="toast" class="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 transform rounded-full bg-slate-900/90 px-5 py-2.5 text-sm font-medium text-white shadow-xl opacity-0 pointer-events-none transition-all duration-300"></div>
+
+    <script>
+        // ==========================================
+        // 🔧 CUSTOMIZE YOUR DATA HERE
+        // ==========================================
+
+        // 1. Your Anniversary / First Date (YYYY-MM-DDTHH:MM:SS)
+        const SPECIAL_START_DATE = new Date('2021-06-15T00:00:00');
+
+        // 2. Our Love Story Timeline
+        const TIMELINE_EVENTS = [
+            {
+                date: 'Chapter 1',
+                title: 'The Day We First Met',
+                description: 'I still remember the exact moment I saw your smile and felt like everything clicked into place.',
+                icon: 'fa-heart',
+                image: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                date: 'Chapter 2',
+                title: 'Our First Adventure Together',
+                description: 'Good music, endless laughs, and realizing that anywhere with you feels like home.',
+                icon: 'fa-compass',
+                image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                date: 'Chapter 3',
+                title: 'Forever Starts Now',
+                description: 'Every year with you is better than the last. Here is to all our birthdays yet to come!',
+                icon: 'fa-ring',
+                image: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        // 3. Flip Cards: "Why I Love You"
+        const LOVE_REASONS = [
+            { front: 'Your Smile', back: 'It instantly brightens even my toughest days and makes everything feel okay.', emoji: '😊' },
+            { front: 'Your Kindness', back: 'You care so deeply for everyone around you with the purest heart.', emoji: '🤍' },
+            { front: 'Your Laugh', back: 'My absolute favorite sound in the entire universe.', emoji: '😂' },
+            { front: 'Our Cozy Nights', back: 'Movies, snacks, and just being next to you beat any fancy night out.', emoji: '🍿' },
+            { front: 'Your Strength', back: 'You inspire me every day with how gracefully you handle everything.', emoji: '✨' },
+            { front: 'Simply Being You', back: 'I fall in love with you all over again every single morning.', emoji: '💖' }
+        ];
+
+        // 4. Memory Gallery (Replace dummy URLs with your real photos!)
+        const MEMORY_PHOTOS = [
+            {
+                url: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80',
+                caption: 'One of our sweetest days together 💕'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80',
+                caption: 'Chasing sunsets with my favorite person 🌅'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=800&q=80',
+                caption: 'Laughter that never gets old ✨'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1516589091380-5d8e87df6999?auto=format&fit=crop&w=800&q=80',
+                caption: 'Holding your hand is my favorite place to be 🤝'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=800&q=80',
+                caption: 'Making magic out of ordinary weekends 🌸'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80',
+                caption: 'Forever grateful for you, today and always ❤️'
+            }
+        ];
+
+        // 5. Couple's Quiz Questions
+        const QUIZ_QUESTIONS = [
+            {
+                question: 'What is my absolute favorite thing to do on a lazy Sunday?',
+                options: ['Sleep in & cuddle with you', 'Clean the entire house', 'Go to the DMV', 'Answer work emails'],
+                correctIndex: 0,
+                reply: 'Always! Cozy mornings with you are unbeatable.'
+            },
+            {
+                question: 'How much do I love you?',
+                options: ['A little bit', 'Quite a lot', 'To the moon and back', 'More than words can ever describe'],
+                correctIndex: 3,
+                reply: '100% correct — and it grows every single day!'
+            },
+            {
+                question: 'Who is the most amazing birthday girl in the world?',
+                options: ['You!', 'Still you!', 'Definitely you!', 'All of the above'],
+                correctIndex: 3,
+                reply: 'Trick question — every answer is you! 🎉'
+            }
+        ];
+
+        // 6. Love Vouchers
+        const LOVE_VOUCHERS = [
+            { title: 'Dinner Date of Your Choice', desc: 'Any restaurant, any cuisine — my treat, no questions asked.', icon: 'fa-utensils', color: 'from-rose-500 to-pink-500' },
+            { title: 'Full Relaxing Massage', desc: 'A 30-minute shoulder and back massage whenever you need to unwind.', icon: 'fa-spa', color: 'from-purple-500 to-pink-500' },
+            { title: 'Breakfast in Bed', desc: 'Your favorite morning meal and coffee delivered right to you.', icon: 'fa-mug-hot', color: 'from-amber-400 to-orange-500' },
+            { title: 'Movie Marathon Night', desc: 'You pick all the movies, and I handle all the snacks.', icon: 'fa-film', color: 'from-pink-500 to-rose-400' },
+            { title: 'Chores-Free Weekend Day', desc: 'Put your feet up — I have the entire to-do list covered.', icon: 'fa-couch', color: 'from-teal-400 to-emerald-500' },
+            { title: 'Surprise Weekend Getaway', desc: 'Pack a bag and let me plan a sweet little escape for us.', icon: 'fa-plane', color: 'from-indigo-500 to-purple-500' }
+        ];
+
+        // 7. "Open When..." Digital Envelopes
+        const OPEN_WHEN_NOTES = [
+            {
+                title: 'Open when you need a smile',
+                icon: '😄',
+                message: 'Remember that one time we laughed so hard we couldn’t breathe? You have the most contagious joy in the world. Take a deep breath — you are deeply loved and you make life so sweet.'
+            },
+            {
+                title: 'Open when you have a long day',
+                icon: '🌙',
+                message: 'I am so proud of everything you do. Kick off your shoes, let tonight be calm and easy, and know I am right here with a big hug waiting for you.'
+            },
+            {
+                title: 'Open when you miss me',
+                icon: '💌',
+                message: 'Close your eyes and feel my arms around you. No matter where we are, you are always my favorite thought and my safest place.'
+            },
+            {
+                title: 'Open when you want to dream big',
+                icon: '✨',
+                message: 'There is nothing in this world you cannot achieve. I believe in you completely and I will always be your biggest cheerleader.'
+            }
+        ];
+
+        // 8. Default Bucket List Wishes
+        const DEFAULT_WISHES = [
+            { text: 'Take a romantic sunset walk together', done: false },
+            { text: 'Try a brand-new restaurant we have never visited', done: false },
+            { text: 'Plan a cozy weekend getaway this year', done: false }
+        ];
+
+        // ==========================================
+        // HELPER: TOAST & CONFETTI
+        // ==========================================
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+                toast.classList.remove('opacity-100');
+            }, 2600);
+        }
+
+        function fireRomanticConfetti(count = 80) {
+            if (typeof confetti !== 'function') return;
+            confetti({
+                particleCount: count,
+                spread: 75,
+                origin: { y: 0.65 },
+                colors: ['#f43f5e', '#fb7185', '#f59e0b', '#fbcfe8', '#fde68a']
+            });
+        }
+
+        // ==========================================
+        // FLOATING HEARTS BACKGROUND
+        // ==========================================
+        function createFloatingHearts() {
+            const container = document.getElementById('floating-hearts-bg');
+            if (!container) return;
+            const hearts = ['💗', '💕', '🌸', '✨', '💖'];
+            for (let i = 0; i < 16; i++) {
+                const el = document.createElement('span');
+                el.className = 'floating-heart';
+                el.textContent = hearts[i % hearts.length];
+                el.style.left = `${Math.random() * 100}%`;
+                el.style.fontSize = `${14 + Math.random() * 18}px`;
+                el.style.animationDuration = `${10 + Math.random() * 12}s`;
+                el.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(el);
+            }
+        }
+
+        // ==========================================
+        // SYNTHESIZED MUSIC BOX MELODY (Web Audio API)
+        // ==========================================
+        let audioCtx = null;
+        let melodyInterval = null;
+        let isMusicPlaying = false;
+        const MELODY_NOTES = [
+            261.63, 261.63, 293.66, 261.63, 349.23, 329.63,
+            261.63, 261.63, 293.66, 261.63, 392.00, 349.23,
+            261.63, 261.63, 523.25, 440.00, 349.23, 329.63, 293.66
+        ];
+        let noteIndex = 0;
+
+        function playMusicNote(freq) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.58);
+        }
+
+        function toggleMusic() {
+            const icon = document.getElementById('music-icon');
+            const label = document.getElementById('music-label');
+            if (!isMusicPlaying) {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                isMusicPlaying = true;
+                icon.className = 'fa-solid fa-pause';
+                label.textContent = 'Pause Melody';
+                noteIndex = 0;
+                playMusicNote(MELODY_NOTES[noteIndex++ % MELODY_NOTES.length]);
+                melodyInterval = setInterval(() => {
+                    playMusicNote(MELODY_NOTES[noteIndex++ % MELODY_NOTES.length]);
+                }, 480);
+                showToast('Playing birthday music box 🎶');
+            } else {
+                isMusicPlaying = false;
+                clearInterval(melodyInterval);
+                icon.className = 'fa-solid fa-music';
+                label.textContent = 'Play Melody';
+            }
+        }
+
+        // ==========================================
+        // LIVE "TIME TOGETHER" COUNTER
+        // ==========================================
+        function updateLiveCounter() {
+            const now = new Date();
+            const diff = Math.max(0, now - SPECIAL_START_DATE);
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('counter-days').textContent = days.toLocaleString();
+            document.getElementById('counter-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('counter-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('counter-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        // ==========================================
+        // LOVE LETTER ENVELOPE TOGGLE
+        // ==========================================
+        let isEnvelopeOpen = false;
+        function toggleEnvelope() {
+            isEnvelopeOpen = !isEnvelopeOpen;
+            const wrapper = document.getElementById('love-envelope');
+            const content = document.getElementById('letter-content');
+            const sealed = document.getElementById('letter-sealed-msg');
+            const icon = document.getElementById('envelope-icon');
+            const hint = document.getElementById('envelope-hint');
+
+            if (isEnvelopeOpen) {
+                wrapper.classList.add('open');
+                content.classList.remove('hidden');
+                sealed.classList.add('hidden');
+                icon.className = 'fa-solid fa-envelope-open-text';
+                hint.textContent = 'Click to fold back up';
+                fireRomanticConfetti(45);
+            } else {
+                wrapper.classList.remove('open');
+                content.classList.add('hidden');
+                sealed.classList.remove('hidden');
+                icon.className = 'fa-solid fa-envelope';
+                hint.textContent = 'Click to unseal & read';
+            }
+        }
+
+        // ==========================================
+        // RENDER: TIMELINE
+        // ==========================================
+        function renderTimeline() {
+            const container = document.getElementById('timeline-container');
+            container.innerHTML = TIMELINE_EVENTS.map(ev => `
+                <div class="flex flex-col sm:flex-row gap-5 rounded-3xl bg-white/85 p-5 shadow-lg shadow-rose-100 border border-rose-100 hover:shadow-xl transition">
+                    <img src="${ev.image}" alt="${ev.title}"
+                        onerror="this.src='https://placehold.co/400x300/ffe4e6/e11d48?text=Memory'"
+                        class="h-44 w-full sm:w-52 rounded-2xl object-cover flex-shrink-0" />
+                    <div class="flex flex-col justify-center">
+                        <div class="inline-flex w-fit items-center gap-2 rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-600 mb-2">
+                            <i class="fa-solid ${ev.icon}"></i>
+                            <span>${ev.date}</span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900">${ev.title}</h3>
+                        <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">${ev.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // RENDER: FLIP CARDS
+        // ==========================================
+        function renderFlipCards() {
+            const grid = document.getElementById('flip-cards-grid');
+            grid.innerHTML = LOVE_REASONS.map(item => `
+                <div class="flip-card perspective-1000 h-52 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-inner rounded-3xl shadow-lg shadow-rose-200/50">
+                        <div class="flip-front flex flex-col items-center justify-center rounded-3xl bg-white p-6 border border-rose-100 text-center">
+                            <span class="text-4xl mb-3">${item.emoji}</span>
+                            <h3 class="font-serif text-xl font-bold text-slate-900">${item.front}</h3>
+                            <p class="mt-2 text-xs font-medium text-rose-400">Tap to flip</p>
+                        </div>
+                        <div class="flip-back flex flex-col items-center justify-center rounded-3xl bg-gradient-to-br from-rose-500 to-pink-500 p-6 text-center text-white">
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">${item.back}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // RENDER: PHOTO GALLERY & LIGHTBOX
+        // ==========================================
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = MEMORY_PHOTOS.map((photo, idx) => `
+                <button type="button" onclick="openPhotoModal(${idx})"
+                    class="group relative overflow-hidden rounded-3xl bg-white shadow-lg shadow-rose-200/40 border border-rose-100 text-left focus:outline-none">
+                    <img src="${photo.url}" alt="${photo.caption}"
+                        onerror="this.src='https://placehold.co/600x450/ffe4e6/e11d48?text=Our+Memory'"
+                        class="h-60 w-full object-cover transition duration-500 group-hover:scale-105" />
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/75 via-slate-900/30 to-transparent p-4">
+                        <p class="text-sm font-medium text-white">${photo.caption}</p>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function openPhotoModal(index) {
+            const photo = MEMORY_PHOTOS[index];
+            openModal(`
+                <img src="${photo.url}" alt="${photo.caption}"
+                    onerror="this.src='https://placehold.co/600x450/ffe4e6/e11d48?text=Our+Memory'"
+                    class="w-full max-h-[65vh] rounded-2xl object-cover" />
+                <p class="mt-4 text-center font-serif text-lg text-slate-800">${photo.caption}</p>
+            `);
+        }
+
+        // ==========================================
+        // RENDER: COUPLE'S QUIZ
+        // ==========================================
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        function renderQuizQuestion() {
+            const body = document.getElementById('quiz-body');
+            if (currentQuizIdx >= QUIZ_QUESTIONS.length) {
+                body.innerHTML = `
+                    <div class="text-center py-6">
+                        <div class="text-5xl mb-3">🏆</div>
+                        <h3 class="font-serif text-2xl font-bold text-slate-900">You scored ${quizScore} / ${QUIZ_QUESTIONS.length}!</h3>
+                        <p class="mt-2 text-slate-600">And you still win my heart every single time.</p>
+                        <button type="button" onclick="restartQuiz()"
+                            class="mt-6 rounded-full bg-rose-500 px-6 py-2.5 text-sm font-semibold text-white hover:bg-rose-600 transition">
+                            Play Again
+                        </button>
+                    </div>
+                `;
+                fireRomanticConfetti(80);
+                return;
+            }
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+            body.innerHTML = `
+                <div class="mb-4 flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-rose-500">
+                    <span>Question ${currentQuizIdx + 1} of ${QUIZ_QUESTIONS.length}</span>
+                    <span>Score: ${quizScore}</span>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 mb-6">${q.question}</h3>
+                <div class="grid grid-cols-1 gap-3">
+                    ${q.options.map((opt, idx) => `
+                        <button type="button" onclick="answerQuiz(${idx})"
+                            class="rounded-2xl border border-rose-200 bg-rose-50/50 px-5 py-3.5 text-left text-sm sm:text-base font-medium text-slate-700 hover:bg-rose-100 hover:border-rose-300 active:scale-[0.99] transition">
+                            ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function answerQuiz(selectedIdx) {
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+            if (selectedIdx === q.correctIndex) {
+                quizScore++;
+                showToast(q.reply);
+                fireRomanticConfetti(35);
+            } else {
+                showToast('Close enough — I still adore you! 💖');
+            }
+            currentQuizIdx++;
+            setTimeout(renderQuizQuestion, 350);
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            renderQuizQuestion();
+        }
+
+        // ==========================================
+        // RENDER: LOVE VOUCHERS
+        // ==========================================
+        function renderVouchers() {
+            const grid = document.getElementById('vouchers-grid');
+            grid.innerHTML = LOVE_VOUCHERS.map((v, idx) => `
+                <div class="flex flex-col justify-between rounded-3xl bg-white p-6 shadow-lg shadow-rose-200/40 border border-rose-100">
+                    <div>
+                        <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${v.color} text-white shadow-md">
+                            <i class="fa-solid ${v.icon} text-lg"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900">${v.title}</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">${v.desc}</p>
+                    </div>
+                    <button id="voucher-btn-${idx}" type="button" onclick="redeemVoucher(${idx})"
+                        class="mt-6 w-full rounded-full bg-rose-500 py-2.5 text-sm font-semibold text-white hover:bg-rose-600 active:scale-95 transition">
+                        Redeem Voucher
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function redeemVoucher(idx) {
+            const btn = document.getElementById(`voucher-btn-${idx}`);
+            if (!btn || btn.disabled) return;
+            btn.disabled = true;
+            btn.textContent = 'Redeemed! ❤️';
+            btn.className = 'mt-6 w-full rounded-full bg-emerald-100 py-2.5 text-sm font-semibold text-emerald-700 cursor-default';
+            fireRomanticConfetti(50);
+            showToast(`Voucher claimed: ${LOVE_VOUCHERS[idx].title}!`);
+        }
+
+        // ==========================================
+        // RENDER: "OPEN WHEN..." ENVELOPES
+        // ==========================================
+        function renderOpenWhen() {
+            const grid = document.getElementById('open-when-grid');
+            grid.innerHTML = OPEN_WHEN_NOTES.map((note, idx) => `
+                <button type="button" onclick="openNoteModal(${idx})"
+                    class="flex items-center gap-4 rounded-3xl bg-white/90 p-5 text-left shadow-lg shadow-rose-200/40 border border-rose-100 hover:bg-rose-50/70 hover:-translate-y-0.5 transition">
+                    <span class="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-rose-100 text-2xl">
+                        ${note.icon}
+                    </span>
+                    <div>
+                        <p class="font-serif text-lg font-bold text-slate-900">${note.title}</p>
+                        <p class="text-xs font-medium text-rose-500 mt-0.5">Tap to open note</p>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function openNoteModal(idx) {
+            const note = OPEN_WHEN_NOTES[idx];
+            openModal(`
+                <div class="text-center py-4">
+                    <div class="text-4xl mb-3">${note.icon}</div>
+                    <h3 class="font-serif text-2xl font-bold text-slate-900 mb-4">${note.title}</h3>
+                    <p class="text-slate-600 leading-relaxed text-base">${note.message}</p>
+                </div>
+            `);
+        }
+
+        // ==========================================
+        // RENDER: WISH & BUCKET LIST
+        // ==========================================
+        let wishes = [];
+        try {
+            const saved = localStorage.getItem('birthday_wishes_list');
+            wishes = saved ? JSON.parse(saved) : [...DEFAULT_WISHES];
+        } catch {
+            wishes = [...DEFAULT_WISHES];
+        }
+
+        function saveWishes() {
+            try {
+                localStorage.setItem('birthday_wishes_list', JSON.stringify(wishes));
+            } catch {
+                // Ignore storage restrictions in sandboxed previews
+            }
+        }
+
+        function renderWishes() {
+            const list = document.getElementById('wish-list');
+            if (wishes.length === 0) {
+                list.innerHTML = `<li class="text-center text-sm text-slate-400 py-4">No wishes yet — add your first one above!</li>`;
+                return;
+            }
+            list.innerHTML = wishes.map((w, idx) => `
+                <li class="flex items-center justify-between gap-3 rounded-2xl bg-rose-50/60 px-4 py-3 border border-rose-100">
+                    <button type="button" onclick="toggleWish(${idx})" class="flex items-center gap-3 text-left flex-1">
+                        <span class="flex h-6 w-6 items-center justify-center rounded-full border ${w.done ? 'bg-rose-500 border-rose-500 text-white' : 'border-rose-300 bg-white'}">
+                            ${w.done ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
+                        </span>
+                        <span class="text-sm sm:text-base ${w.done ? 'line-through text-slate-400' : 'text-slate-700'}">${w.text}</span>
+                    </button>
+                    <button type="button" onclick="deleteWish(${idx})" class="text-slate-400 hover:text-rose-500 transition p-1" aria-label="Delete wish">
+                        <i class="fa-solid fa-trash-can text-sm"></i>
+                    </button>
+                </li>
+            `).join('');
+        }
+
+        function addWish(event) {
+            event.preventDefault();
+            const input = document.getElementById('wish-input');
+            const text = input.value.trim();
+            if (!text) return;
+            wishes.unshift({ text, done: false });
+            input.value = '';
+            saveWishes();
+            renderWishes();
+            fireRomanticConfetti(25);
+            showToast('Wish added! ✨');
+        }
+
+        function toggleWish(idx) {
+            wishes[idx].done = !wishes[idx].done;
+            saveWishes();
+            renderWishes();
+        }
+
+        function deleteWish(idx) {
+            wishes.splice(idx, 1);
+            saveWishes();
+            renderWishes();
+        }
+
+        // ==========================================
+        // VIRTUAL BIRTHDAY CAKE
+        // ==========================================
+        function blowCandle(candleEl) {
+            const flame = candleEl.querySelector('.candle-flame');
+            if (!flame || flame.classList.contains('blown')) return;
+            flame.classList.add('blown');
+
+            const smokeHolder = candleEl.querySelector('.smoke-holder');
+            if (smokeHolder) {
+                const puff = document.createElement('div');
+                puff.className = 'smoke-puff h-3 w-3 rounded-full bg-slate-300/80';
+                smokeHolder.appendChild(puff);
+                setTimeout(() => puff.remove(), 1100);
+            }
+
+            checkAllCandlesBlown();
+        }
+
+        function blowAllCandles() {
+            document.querySelectorAll('.candle').forEach(c => blowCandle(c));
+        }
+
+        function relightCandles() {
+            document.querySelectorAll('.candle-flame').forEach(f => f.classList.remove('blown'));
+            document.getElementById('cake-status').textContent = 'Close your eyes, make a birthday wish, and tap the candles (or the button below).';
+        }
+
+        function checkAllCandlesBlown() {
+            const remaining = document.querySelectorAll('.candle-flame:not(.blown)').length;
+            if (remaining === 0) {
+                document.getElementById('cake-status').textContent = 'Yay! Your wish is on its way! Happy Birthday, My Love! 🎉❤️';
+                fireRomanticConfetti(140);
+                showToast('Make a wish! All candles blown out! 🎂');
+            }
+        }
+
+        // ==========================================
+        // MODAL HELPERS
+        // ==========================================
+        function openModal(html) {
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-body').innerHTML = html;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==========================================
+        // INIT ON LOAD
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            createFloatingHearts();
+            updateLiveCounter();
+            setInterval(updateLiveCounter, 1000);
+            renderTimeline();
+            renderFlipCards();
+            renderGallery();
+            renderQuizQuestion();
+            renderVouchers();
+            renderOpenWhen();
+            renderWishes();
+
+            const musicBtn = document.getElementById('music-toggle-btn');
+            if (musicBtn) musicBtn.addEventListener('click', toggleMusic);
+
+            setTimeout(() => fireRomanticConfetti(70), 500);
+        });
+    </script>
 </body>
 </html>
